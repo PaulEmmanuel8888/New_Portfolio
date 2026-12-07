@@ -1,3 +1,10 @@
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const steps = [
   {
     number: "01",
@@ -20,8 +27,72 @@ const steps = [
 ];
 
 const HowIWorkSection = () => {
+  const sectionRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const intro = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".how-i-work-intro",
+          start: "top 70%",
+          once: true,
+        },
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      intro
+        .from(".how-i-work-eyebrow", {
+          y: 15,
+          opacity: 0,
+          duration: 0.6,
+        })
+        .from(
+          ".how-i-work-intro h2",
+          {
+            x: -80,
+            opacity: 0,
+            duration: 1.1,
+          },
+          "-=0.2",
+        )
+        .from(
+          ".how-i-work-description",
+          {
+            y: 25,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.4",
+        )
+        .from(
+          ".how-i-work-principle",
+          {
+            y: 15,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.3",
+        );
+
+      gsap.from(".how-i-work-step", {
+        x: 70,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".how-i-work-steps",
+          start: "top 75%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef },
+  );
   return (
-    <section className="how-i-work-section">
+    <section className="how-i-work-section" ref={sectionRef}>
       <div className="how-i-work-container">
         <div className="how-i-work-intro">
           <p className="how-i-work-eyebrow">HOW I WORK</p>
