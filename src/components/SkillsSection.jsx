@@ -1,3 +1,10 @@
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const skillGroups = [
   {
     number: "01",
@@ -38,8 +45,63 @@ const skillGroups = [
 ];
 
 const SkillsSection = () => {
+  const skillsRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const header = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".skills-header",
+          start: "top 70%",
+          once: true,
+        },
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      header
+        .from(".skills-eyebrow", {
+          y: 15,
+          opacity: 0,
+          duration: 0.6,
+        })
+        .from(
+          ".skills-header h2",
+          {
+            x: -80,
+            opacity: 0,
+            duration: 1.1,
+          },
+          "-=0.2",
+        )
+        .from(
+          ".skills-description",
+          {
+            y: 25,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.4",
+        );
+
+      gsap.from(".skills-group", {
+        x: 60,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".skills-list",
+          start: "top 75%",
+          once: true,
+        },
+      });
+    },
+    { scope: skillsRef },
+  );
   return (
-    <section className="skills-section" id="skills">
+    <section className="skills-section" id="skills" ref={skillsRef}>
       <div className="skills-container">
         <div className="skills-header">
           <p className="skills-eyebrow">SKILLS & TECHNOLOGIES</p>
