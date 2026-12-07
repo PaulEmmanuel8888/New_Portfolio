@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faXTwitter,
@@ -6,12 +6,16 @@ import {
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
 import { faPaperPlane, faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xwllrqzz";
 
 const socialLinks = [
   {
-    name: "",
+    name: "X (Twitter)",
     handle: "@Build_With_E",
     href: "https://x.com/Build_With_E",
     icon: faXTwitter,
@@ -80,8 +84,82 @@ export default function ContactSection() {
     }
   };
 
+  const contactRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const intro = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".contact-intro",
+          start: "top 70%",
+          once: true,
+        },
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      intro
+        .from(".contact-eyebrow", {
+          y: 15,
+          opacity: 0,
+          duration: 0.6,
+        })
+        .from(
+          ".contact-intro h2",
+          {
+            x: -80,
+            opacity: 0,
+            duration: 1.1,
+          },
+          "-=0.2",
+        )
+        .from(
+          ".contact-description",
+          {
+            y: 25,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.4",
+        )
+        .from(
+          ".contact-direct",
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.7,
+          },
+          "-=0.3",
+        )
+        .from(
+          ".contact-social-link",
+          {
+            x: -30,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.15,
+          },
+          "-=0.2",
+        );
+
+      gsap.from(".contact-form-wrapper", {
+        x: 70,
+        opacity: 0,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".contact-form-wrapper",
+          start: "top 75%",
+          once: true,
+        },
+      });
+    },
+    { scope: contactRef },
+  );
+
   return (
-    <section className="contact-section" id="contact">
+    <section className="contact-section" id="contact" ref={contactRef}>
       <div className="contact-container">
         <div className="contact-intro">
           <span className="contact-eyebrow">GET IN TOUCH</span>

@@ -6,6 +6,13 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faArrowUp, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const footerLinks = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
@@ -46,8 +53,68 @@ export default function Footer() {
     });
   };
 
+  const footerRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".footer-main",
+          start: "top 85%",
+          once: true,
+        },
+        defaults: {
+          ease: "power3.out",
+        },
+      });
+
+      tl.from(".footer-brand", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+      })
+        .from(
+          ".footer-navigation",
+          {
+            x: -35,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.4",
+        )
+        .from(
+          ".footer-social",
+          {
+            x: 35,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.5",
+        )
+        .from(
+          ".footer-back-top",
+          {
+            scale: 0.7,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.4",
+        )
+        .from(
+          ".footer-bottom",
+          {
+            y: 15,
+            opacity: 0,
+            duration: 0.7,
+          },
+          "-=0.2",
+        );
+    },
+    { scope: footerRef },
+  );
+
   return (
-    <footer className="footer">
+    <footer className="footer" ref={footerRef}>
       <div className="footer-container">
         <div className="footer-main">
           <div className="footer-brand">
