@@ -113,7 +113,7 @@ const StatementSection = () => {
           </a>
 
           <a
-            href="/resume.pdf"
+            href="/Emmanuel_Paul_CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="statement-resume-button"
